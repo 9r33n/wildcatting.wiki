@@ -4,7 +4,7 @@
     lobby
 
 
-    playWeek
+    play
 
         survey -> report +-> drill -> wells
                          +------------^
@@ -12,7 +12,7 @@
         survey -> report +-> drill -> wells
                          +------------^
 
-    weeklySummary
+    summary
 
 ## Walkthrough
 
@@ -49,11 +49,6 @@ player endpoints.
 
     GET /game/0/player/0/ -> <survey-view>
     GET /game/0/player/1/ -> <survey-view>
-
-(This corresponds to Game.View() which sends a noop to the move channel and
-returns the survey view. [This noop concept is important because it allows
-client to GET the appropriate view for the current state without progressing
-the gameplay i.e. page reloads work.])
 
 Each individual gameplay move is made by POSTing to the player endpoint. The
 request body is a JSON serialized integer which is generally the index of the
